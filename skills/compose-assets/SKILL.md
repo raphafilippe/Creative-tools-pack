@@ -1,27 +1,34 @@
 ---
 name: compose-assets
-description: Compose approved graphical assets while preserving approved scene direction, palette, spatial relationships, texture, density and context. Default to scene-lock when an approved whole scene exists; use asset-only composition only for new scenes.
+description: Create genuinely new scenes from approved asset libraries with coherent art direction, exact asset masters, layered editing and contextual color control. Scene-lock is an auxiliary mode for existing scene repairs.
 ---
 
-# Compose Assets v0.2 — Scene Lock
+# Compose Assets v0.3 — directed layered composition
 
-## 1. Approval hierarchy
-- Source reference informs initial exploration. Approved full-scene artwork is the primary master for composition, color, saturation, value, texture, perspective, density and narrative. Approved asset sheet is a secondary master for local substitutions; approval of a sheet is not approval of a whole-scene arrangement.
-- Preserve immutable masters and hashes. Never recreate an approved scene on a blank canvas merely to make it layered. Do not confuse per-asset pixel integrity with scene fidelity.
+## 1. Primary purpose and mode selection
+- Default for a composition request with an approved asset library: new-scene. Build a new visual narrative, not a repair or recreation of a previous scene. If the user requests all assets, inventory and place every asset, and verify visible inclusion. Do not equate inclusion with successful artistic integration.
+- Scene-lock: auxiliary mode only when the user requests preserving or correcting an approved full scene. Preserve outside-mask pixels and use the smallest viable local correction, as tested in Pilot B.
+- Full layered rebuild: only when specifically requested. An approved raster scene is not a source of original separate layers.
 
-## 2. Choose mode
-- scene-lock (default when a scene has been approved): retain the exact full-scene base, identify specific failing regions, and make localized corrections or substitute individually approved assets only where needed. Preserve outside-mask pixels, original framing, aspect ratio, positions, scale, overlap, contact with ground and background continuity. If replacement differs in color from the scene, flag the conflict and ask permission to adapt the replacement only; never silently recolor the scene or approved asset master. A flat base plus editable correction layers is acceptable; do not claim fully separated original layers.
-- new-scene: compose individual approved assets into a new arrangement only if user requests a new scene or no scene master exists. Establish a layout plan and preview before full build: focal points, perspective, ground planes, foreground/middle/background, occupied area, negative space, occlusion, relative scale and color distribution. Do not present a new scene as a faithful revision.
-- full layered rebuild: only if specifically requested; use approved scene as spatial template, review masks, reconstruct hidden areas separately and explicitly report approximation. Preserve original raster master.
+## 2. Lock assets and study context
+- Reopen actual approved sheet, isolated assets and approved scene (if present). Record IDs, dimensions, hashes, alpha masks, approval scope, reference grammar, hue/value/saturation distribution, texture and depth.
+- Masters immutable. Use actual source files; never regenerate approved assets or the entire scene as a shortcut. Approve any new or substituted asset separately. Do not normalize approved RGB, contrast or saturation. Geometry, clipping, alpha masking and normal source-over blending only; interpolation alters edge pixels.
+- The previous approved scene is a guide to artistic language and contextual color, not a spatial template for a new scene. New background and surface textures must be deliberately designed in that grammar; label them new.
 
-## 3. Validate contextual color and integration
-- Compare the complete render with the approved scene at equal display size and crop. Evaluate not only pixel color but dominant hue area, saturation and value distributions by hue, contrast, negative space, texture continuity, density, visual weight, asset scale, perspective, silhouette, contact and occlusion. HSV aggregates are diagnostic, not a proof of visual fidelity; compare matched regions where feasible.
-- In scene-lock, enforce exact pixel equality outside authorized edit masks in common color space. Use local corrections only. Preserve original background/texture, no global filters or generative restyling. If a generated patch drifts outside the selected region, clip to the reviewed mask and check seams. If a new patch cannot be integrated naturally, retain the original and report the failed test.
-- In new-scene mode, avoid flat invented backgrounds that erase the reference's material character. Establish scene-level palette weights and background tone before placing assets. Judge placement and relative color against the approved scene, not just isolated sheet.
-- Do not silently normalize colors of an approved asset. If contextual matching requires changing replacement asset colors, present a local variant with original retained and obtain approval.
+## 3. Art direction before assembly
+- Choose distinct narrative and canvas. Plan foreground/midground/background, focal zones, scale relationships, occupied and negative space, paths, ground planes, contact points and occlusion. Group objects by interaction rather than distribute like stickers.
+- For each group, establish where figures stand, furniture contacts ground, vines attach to architecture and vegetation overlaps. Avoid unrelated fragments, floating objects, generic flat backgrounds, arbitrary repetition, perspective mismatch and isolated elements. Preserve organic density and handmade textures if observed.
+- Plan contextual color: background hue, relative area of major colors, saturation/value relationships and distribution of bright accents. Compare with the approved visual language at equal display scale. Never use a global filter to force a match.
+- Construct a preview with the actual files; review and iterate geometry and background before final export. If new backdrop requires generative work, make it a separate layer and keep approved assets unchanged. Do not claim perfect integration.
 
-## 4. Deliver
-Use polish-assets asset-lock for finishing. Deliver original, edited preview, masks, layer manifest and actual editable layers when appropriate; distinguish flattened base and movable correction layers. Compare before/after. Mark failed results as rejected, not accepted. No unauthorized publication.
+## 4. Build and review
+- Use a manifest of asset ID, transform, z-order, dimensions, clip, layer name, source hash and any local mask edits. Preserve source masters separately; report actual masks or repairs.
+- Review scene at thumbnail and full resolution: hierarchy, spatial continuity, density, color relationships, scale, perspective, contact, texture and silhouette. Review transparent edges and neighboring fragments. HSV aggregates are diagnostic, not a proof of style match.
+- Polish via asset-lock; correct only specified local defects. For scene-lock, enforce zero changes outside authorized masks; for new-scene do not require pixel equality with a prior full scene.
+- Technical gate: check masters unchanged, actual asset inclusion, export validity and layer reconstruction. Artistic gate: user reviews the new scene; reject or revise loose assembly even when technical gate passes.
 
-## Pilot lesson
-Casa Natureza: user approved Expand Assets scene and individual asset sheet. Whole-scene regeneration and blank-canvas composition failed to preserve the approved direction. The latter retained crop RGB but introduced flatter backgrounds, detached objects and different contextual color balance. The correct next test is a localized scene-lock repair of one asset, not another full rebuild. Technical scene-lock preservation was tested with a single dog: whole-asset replacement left overly smooth background, whereas a selective facial patch changed 674 pixels and zero outside its support mask. Visual user approval is pending. Prefer the smallest viable internal correction; avoid reconstructing hidden background unless necessary. See creative-director/VALIDATION.md.
+## 5. Delivery
+Provide PNG render, editable layers (OpenRaster or equivalent), manifest and source asset access if requested. Explain raster vs vector and unverified engines. No unauthorized publication. This is a supervised protocol, not a fully automated composition engine.
+
+## Status
+Pilot B demonstrated scene-lock technically. New-scene v0.3 was tested with 35 approved source files and a new outdoor garden arrangement; visual approval remains pending. See creative-director/VALIDATION.md.
