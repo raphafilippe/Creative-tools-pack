@@ -20,6 +20,9 @@ description: Coordinate the Creative Tools Pack for a visual reference: inventor
 - Layout and interface: use existing create-canvas, component-canvas, improve-ui and related skills only when appropriate.
 - Composition: use compose-assets new-scene when the user asks to create a composition from approved assets; plan a distinct narrative, contextual color, textured background, perspective, depth, contact and occlusion. Use actual immutable masters as layers, not whole-scene regeneration. Scene-lock is auxiliary only for requested repairs of approved scenes. Polish with asset-lock after approval; source-lock is for preapproval. Changes to approved palette, saturation, contrast, temperature or texture require explicit user authorization.
 
+- Typography: use expand-typography for observed lettering, new glyphs and reproducible font compilation; distinguish wordmark approval from complete font approval.
+- Patterns and prints: use expand-patterns for seamless periodic arrangements of approved motifs; validate repeat continuity separately from visual approval and physical print suitability.
+
 ## Quality and delivery
 Compare reference, raw and corrected versions at intended size and enlarged. Check medium, color, contours, detail, anatomy, typography, scale and coherence. Mark accepted/revise/reject. User approval is scoped to the actual delivered artifact (e.g. a concept sheet does not imply individual exports or vector approval).
 Record actual tools used, dependencies not executed, output paths, rights and limitations. Keep source, extracted, rebuilt, generated and polished masters separate. No publishing third-party or user artwork without authorization. Use only actual available tools; repository access is not software installation. Do not promise perfect replication.
