@@ -23,6 +23,8 @@ description: Coordinate the Creative Tools Pack for a visual reference: inventor
 - Typography: use expand-typography for observed lettering, new glyphs and reproducible font compilation; distinguish wordmark approval from complete font approval.
 - Patterns and prints: use expand-patterns for seamless periodic arrangements of approved motifs; validate repeat continuity separately from visual approval and physical print suitability.
 
+- Graphic layouts: use expand-layouts to extract reference structure and create editable editorial and social-format adaptations from approved assets, type and patterns; distinguish new layout creation from locked edits.
+
 ## Quality and delivery
 Compare reference, raw and corrected versions at intended size and enlarged. Check medium, color, contours, detail, anatomy, typography, scale and coherence. Mark accepted/revise/reject. User approval is scoped to the actual delivered artifact (e.g. a concept sheet does not imply individual exports or vector approval).
 Record actual tools used, dependencies not executed, output paths, rights and limitations. Keep source, extracted, rebuilt, generated and polished masters separate. No publishing third-party or user artwork without authorization. Use only actual available tools; repository access is not software installation. Do not promise perfect replication.
