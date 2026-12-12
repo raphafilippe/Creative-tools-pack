@@ -1,15 +1,27 @@
 ---
 name: compose-assets
-description: Assemble approved graphical assets into layered compositions without regenerating or recoloring them. Use immutable masters, geometry and normal alpha compositing; route finishing to polish-assets asset-lock.
+description: Compose approved graphical assets while preserving approved scene direction, palette, spatial relationships, texture, density and context. Default to scene-lock when an approved whole scene exists; use asset-only composition only for new scenes.
 ---
 
-# Compose Assets v0.1
+# Compose Assets v0.2 — Scene Lock
 
-1. Lock approved asset master files and source sheet; record SHA-256, dimensions, color profile and approval scope. If a sheet is approved but individual assets are not yet isolated, use extract-assets masks and review boundaries; preserve source RGB, transparency and artwork. Never assume sheet approval guarantees mask quality.
-2. Plan canvas, background, hierarchy, depth, scale, cropping and placement. Use the original reference for layout only if an approved palette exists. Sample colors for new background from approved assets or approved composition. Keep backgrounds on separate layers.
-3. Assemble with actual files, not whole-scene image generation. Use translation, proportional scale, rotation if needed, z-order and clipping masks only; preserve normal alpha-over and source color space. No global recoloring, gradients applied over assets, contrast/saturation changes, opacity changes or style transfer. Resampling changes interpolated pixels; keep native masters.
-4. Use layer IDs, transforms and stack order in a manifest. Reuse only approved asset files, distinguish new elements, background and repeated instances. If assets overlap on a sheet, do not claim a clean extraction where the source is incomplete.
-5. Finish with polish-assets asset-lock. Correct only isolated defects; if regeneration is needed, regenerate a single asset and seek approval before substitution. Validate source-crop RGB on retained pixels, inspect placement/edges at full size and report measured verification separately from visual judgments.
-6. Deliver rendered PNG plus layered editable artifact (e.g. OpenRaster, or an HTML/SVG layout containing individually movable raster assets); label raster layers accurately, not vector paths. Provide manifest and assets when requested. No source or artwork uploads to public repos without authorization.
+## 1. Approval hierarchy
+- Source reference informs initial exploration. Approved full-scene artwork is the primary master for composition, color, saturation, value, texture, perspective, density and narrative. Approved asset sheet is a secondary master for local substitutions; approval of a sheet is not approval of a whole-scene arrangement.
+- Preserve immutable masters and hashes. Never recreate an approved scene on a blank canvas merely to make it layered. Do not confuse per-asset pixel integrity with scene fidelity.
 
-Status: supervised workflow. No claim of fully automated layout or lossless pixels after geometric interpolation.
+## 2. Choose mode
+- scene-lock (default when a scene has been approved): retain the exact full-scene base, identify specific failing regions, and make localized corrections or substitute individually approved assets only where needed. Preserve outside-mask pixels, original framing, aspect ratio, positions, scale, overlap, contact with ground and background continuity. If replacement differs in color from the scene, flag the conflict and ask permission to adapt the replacement only; never silently recolor the scene or approved asset master. A flat base plus editable correction layers is acceptable; do not claim fully separated original layers.
+- new-scene: compose individual approved assets into a new arrangement only if user requests a new scene or no scene master exists. Establish a layout plan and preview before full build: focal points, perspective, ground planes, foreground/middle/background, occupied area, negative space, occlusion, relative scale and color distribution. Do not present a new scene as a faithful revision.
+- full layered rebuild: only if specifically requested; use approved scene as spatial template, review masks, reconstruct hidden areas separately and explicitly report approximation. Preserve original raster master.
+
+## 3. Validate contextual color and integration
+- Compare the complete render with the approved scene at equal display size and crop. Evaluate not only pixel color but dominant hue area, saturation and value distributions by hue, contrast, negative space, texture continuity, density, visual weight, asset scale, perspective, silhouette, contact and occlusion. HSV aggregates are diagnostic, not a proof of visual fidelity; compare matched regions where feasible.
+- In scene-lock, enforce exact pixel equality outside authorized edit masks in common color space. Use local corrections only. Preserve original background/texture, no global filters or generative restyling. If a generated patch drifts outside the selected region, clip to the reviewed mask and check seams. If a new patch cannot be integrated naturally, retain the original and report the failed test.
+- In new-scene mode, avoid flat invented backgrounds that erase the reference's material character. Establish scene-level palette weights and background tone before placing assets. Judge placement and relative color against the approved scene, not just isolated sheet.
+- Do not silently normalize colors of an approved asset. If contextual matching requires changing replacement asset colors, present a local variant with original retained and obtain approval.
+
+## 4. Deliver
+Use polish-assets asset-lock for finishing. Deliver original, edited preview, masks, layer manifest and actual editable layers when appropriate; distinguish flattened base and movable correction layers. Compare before/after. Mark failed results as rejected, not accepted. No unauthorized publication.
+
+## Pilot lesson
+Casa Natureza: user approved Expand Assets scene and individual asset sheet. Whole-scene regeneration and blank-canvas composition failed to preserve the approved direction. The latter retained crop RGB but introduced flatter backgrounds, detached objects and different contextual color balance. The correct next test is a localized scene-lock repair of one asset, not another full rebuild. This revision is a protocol; scene-lock execution has not yet been validated.
