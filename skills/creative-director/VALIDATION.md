@@ -26,3 +26,9 @@ trace_colors.py is a newly consolidated local fallback (OpenCV Lab quantization 
 
 ## Remaining work
 SAM2, rembg and VTracer integration not executed in these pilots. Automatic segmentation, image generation, asset orchestration, Figma export and layout composition are not bundled automation. No source or generated artwork is committed. Approval refers to user feedback in the supervised sessions, not benchmark scores.
+
+## Pilot B continuation — Scene Lock
+- Full-scene assembly from isolated assets was rejected by the user for loose integration, different composition and contextual color drift. RGB preservation in isolated crops was insufficient.
+- Scene-lock test used the user-supplied approved 1086 × 1448 RGBA master and a previously generated dog asset. Whole-dog replacement with localized OpenCV inpainting changed 7,509 pixels inside a 7,512-pixel mask, zero outside. Enlarged review showed unnaturally smooth exposed vegetation; not recommended as default.
+- Selective facial patch instead used an actual crop of the approved dog asset, proportional Lanczos resampling and feathered alpha, without background reconstruction or global color adjustment. Exactly 674 of 1,572,528 pixels changed; zero outside the 682-pixel support mask. Original scene, body and surrounding vegetation were retained. The two-layer ORA and PNG were produced locally. Low resolution remains a constraint. Technical preservation gate passed; user visual approval pending. No artwork committed.
+- Rule: prefer the smallest viable correction mask; compare enlarged and at scene scale; do not replace an entire asset when an internal detail can be repaired without exposing hidden background. Reject inpainting seams or loss of contextual texture even if the outside-mask equality gate passes.
