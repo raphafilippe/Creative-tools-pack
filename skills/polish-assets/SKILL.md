@@ -1,25 +1,18 @@
 ---
 name: polish-assets
-description: Review generated or reconstructed graphics against original reference crops and correct specific visual artifacts while preserving the source's authentic design grammar.
+description: Correct specific visual defects without damaging approved design. Use source-lock before approval and asset-lock after approval; preserve approved palette, saturation, contrast and texture.
 ---
 
-# Polish Assets — v0.1 (experimental)
+# Polish Assets v0.2 — locked finishing
 
-Use after expand-assets or rebuild-assets. Purpose is visual craft, not to disguise origin or bypass provenance. Preserve original generated files, metadata when present, and distinguish generated/reconstructed assets.
+Choose mode explicitly. User-approved output takes precedence over original reference for all approved attributes. Never silently reinterpret approved art. Preserve provenance and immutable masters.
 
-## 1. Diagnose before editing
-Compare source crop and candidate at intended physical size and enlarged. Inspect silhouette, hierarchy, negative space, edges, lines, fills, color, micro-detail, texture, typography and structure. Name each discrepancy and severity. Do not impose a generic anti-AI look: a smooth clean reference should remain smooth; an irregular collage should remain irregular. Reject structural mismatch and regenerate rather than cosmetically filtering it.
+## Modes
+- source-lock: before approval, compare with the source and correct only documented differences in color, texture, contours, proportions and construction.
+- asset-lock (default after approval and composition): compare with the approved asset master. Lock RGB, hue, saturation, contrast, temperature, texture, proportions and line language. No global filters, color grading, enhancement, generative restyling or reference-based palette normalization. Only correct specified defects locally, using masks or separate replacement assets; retain untouched pixels outside the correction mask. If a structural correction requires a redraw, isolate the defective asset, propose/review the replacement and keep the original until approved.
+- palette changes require explicit user authorization. Backgrounds and newly added elements may use colors sampled from the approved library; do not recolor existing assets to match them.
 
-## 2. Correct only observed differences
-- Composition: match relative scale and density; remove invented decoration. For geometric marks, use real vector paths; preserve intended asymmetry. For lettering, construct actual glyphs or use licensed fonts; avoid generated pseudo-text.
-- Contours: review alpha mask on light/dark backgrounds; clean halos, stray pixels, malformed edges; preserve holes, fine strokes and original texture. Use manual masking or extract-assets helpers.
-- Color: sample comparable foreground regions and correct selective colors toward measured source roles. Keep original contrast and tonal relationships; don't globally posterize photos or indiscriminately desaturate.
-- Texture: remove spurious diffusion noise, plastic shine and unintended gradients only if inconsistent. Add texture only if verified in source; match scale, direction and opacity. No default sepia, aging or artificial grain.
-- Structure: inspect petals, leaf junctions, architectural perspectives, repeating pattern boundaries and border spacing for impossible or inconsistent details. Regenerate or redraw affected areas, not just sharpen.
-- Export: preserve dimensions and alpha. Trace only appropriate assets, review rendered SVG; no automatic conversion of detailed photographic subjects to vectors.
+## Execution and gate
+Inspect at intended size and enlarged. Review anatomy, edges, holes, malformed details and occlusion. For masking, preserve source RGB for retained pixels; alpha and geometric resampling may change edge appearance. No sharpening or smoothing by default. Render composited output from immutable assets using normal alpha-over, no blending modes or color transforms. Compare matched pixels before/after in the same color space; report what was actually tested, excluding resized edges or occluded regions where necessary. Check for unwanted white fringes. Never claim exact RGB identity in resized or blended pixels. Reject unauthorized shifts or whole-scene regeneration; disclose limitations and distinguish generated from extracted art.
 
-## 3. Quality gate
-Compare source / raw candidate / corrected candidate at 100% and intended layout scale. For each criterion mark pass / revise / reject or not assessable. Report actual techniques used, whether edit was executed, and limitations. If a candidate misses the medium, silhouette or composition, reject regardless of color match. Never claim exact fidelity, detector evasion or recovered hidden information.
-Deliver accepted master, optional transparent PNG, actual SVG only where appropriate, and comparison. Do not publish third-party assets without rights.
-
-Status: v0.1 is a documented review and correction protocol, not an installed filter or automatic AI-detection system. Requires appropriate image editing/generation tools for execution.
+Deliver master, localized variant if needed, preview and change log. Do not publish artwork without authorization. Protocol, not an installed automatic filter.
