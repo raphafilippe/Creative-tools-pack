@@ -3,7 +3,7 @@ name: creative-director
 description: Coordinate the Creative Tools Pack for a visual reference: inventory applicable skills, ask the user which actions to perform, route extraction/reconstruction/expansion/polish/export/composition, and validate the results.
 ---
 
-# Creative Director — v1.1 workflow (experimental tools)
+# Creative Director — v1.2 workflow (experimental tools)
 
 ## Reference intake
 1. Reopen the actual reference (image, video, site or document); use only the portion the user selects. Do not infer visual properties from a title or description. If the source is inaccessible, report this; an exploratory draft from text is not a fidelity test.
@@ -18,7 +18,7 @@ description: Coordinate the Creative Tools Pack for a visual reference: inventor
 - Vector output: trace actual reviewed masks/paths; choose monochrome or color trace according to the asset. Use extract-assets/scripts/trace_alpha.py or trace_colors.py if dependencies exist. Preserve the raster master, actual paths and transparency. Reject forced vectorization when texture is central. Do not call a raster embedded in SVG an editable vector.
 - Identity: use extract-taste with approved assets, create-design-md to document, refine-taste to iterate.
 - Layout and interface: use existing create-canvas, component-canvas, improve-ui and related skills only when appropriate.
-- Composition: use compose-assets with immutable approved masters, normal alpha-over and geometry only; never regenerate the whole scene or globally recolor approved assets. Polish with asset-lock by default after approval; source-lock is for preapproval fidelity. Changes to palette, saturation, contrast, temperature or texture require explicit user authorization. Produce editable layers when feasible; do not claim a Figma file unless one exists.
+- Composition: use compose-assets scene-lock when an approved full scene exists; retain it as immutable base and repair only specified regions. Asset sheets are secondary masters. Use new-scene composition only when requested or no approved scene exists. Validate contextual color, scale, layout, depth and texture as well as individual pixels; never regenerate the whole approved scene or globally recolor approved assets. Polish with asset-lock by default after approval; source-lock is for preapproval fidelity. Changes to palette, saturation, contrast, temperature or texture require explicit user authorization. Produce editable layers when feasible; do not claim a Figma file unless one exists.
 
 ## Quality and delivery
 Compare reference, raw and corrected versions at intended size and enlarged. Check medium, color, contours, detail, anatomy, typography, scale and coherence. Mark accepted/revise/reject. User approval is scoped to the actual delivered artifact (e.g. a concept sheet does not imply individual exports or vector approval).
