@@ -25,7 +25,7 @@ description: Coordinate the Creative Tools Pack for a visual reference: inventor
 
 - Graphic layouts: use expand-layouts to extract reference structure and create editable editorial and social-format adaptations from approved assets, type and patterns; distinguish new layout creation from locked edits.
 
-- Motion graphics: use motion-assets to animate actual approved layers, plan timing and loop, preserve the artwork during the hold and verify rendered video; distinguish animated reveals from rigged articulation and native motion projects.
+- Motion graphics: use motion-assets v0.2 to animate approved extracted/expanded graphic assets individually for video overlays, excluding lettering, captions, titles and lower thirds by default. Choose tested motion presets, preserve approved colors/texture, prefer MOV ProRes 4444 with verified alpha and MP4 previews; distinguish masks/transforms from true articulation and actual Remotion/Codex execution from fallback rendering.
 
 ## Quality and delivery
 Compare reference, raw and corrected versions at intended size and enlarged. Check medium, color, contours, detail, anatomy, typography, scale and coherence. Mark accepted/revise/reject. User approval is scoped to the actual delivered artifact (e.g. a concept sheet does not imply individual exports or vector approval).
